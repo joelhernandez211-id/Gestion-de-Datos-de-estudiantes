@@ -1,0 +1,111 @@
+import json
+
+# --- 1. ESTRUCTURAS DE DATOS ---
+
+# LISTA: Contenedor global de la base de datos
+db_estudiantes = []
+
+# TUPLA: Valores constantes que no cambian
+ESTADOS_PERMITIDOS = ("Activo", "Inactivo")
+OPCIONES_MENU = ("1", "2", "3", "4", "5", "6")
+
+# --- 2. PERSISTENCIA ---
+
+def guardar_datos():
+    with open("estudiantes.json", "w") as archivo:
+        json.dump(db_estudiantes, archivo, indent=4)
+
+def cargar_datos():
+    global db_estudiantes
+    try:
+        with open("estudiantes.json", "r") as archivo:
+            db_estudiantes = json.load(archivo)
+    except FileNotFoundError:
+        db_estudiantes = []
+
+# --- 3. FUNCIONES MODULARES ---
+
+def registrar():
+    print("\n--- REGISTRAR ESTUDIANTE ---")
+    id_est = input("ID Único: ")
+    nombre = input("Nombre: ")
+    edad = int(input("Edad: "))
+    curso = input("Curso/Programa: ")
+    
+    print(f"Estados válidos: {ESTADOS_PERMITIDOS}") # Uso de la Tupla
+    estado = input("Estado: ")
+
+    # DICCIONARIO: Estructura para el objeto estudiante
+    estudiante = {
+        "id": id_est,
+        "nombre": nombre,
+        "edad": edad,
+        "curso": curso,
+        "estado": estado
+    }
+    
+    db_estudiantes.append(estudiante) # Uso de la Lista
+    return f"Estudiante {nombre} registrado."
+
+def consultar_todos():
+    if not db_estudiantes:
+        return "No hay registros."
+    
+    print("\n--- LISTADO COMPLETO ---")
+    for e in db_estudiantes:
+        print(f"ID: {e['id']} | {e['nombre']} | {e['curso']}")
+    return f"Total: {len(db_estudiantes)}"
+
+def buscar():
+    criterio = input("Ingrese ID o Nombre a buscar: ").lower()
+    # Buscamos dentro de la lista de diccionarios
+    encontrados = [e for e in db_estudiantes if criterio in e['id'].lower() or criterio in e['nombre'].lower()]
+    
+    if encontrados:
+        for e in encontrados:
+            print(f"Resultado: {e}")
+    else:
+        print("No se encontró nadie con ese criterio.")
+
+def eliminar():
+    id_target = input("ID del estudiante a eliminar: ")
+    for i in range(len(db_estudiantes)):
+        if db_estudiantes[i]['id'] == id_target:
+            eliminado = db_estudiantes.pop(i)
+            return f"Eliminado: {eliminado['nombre']}"
+    return "ID no encontrado."
+
+# --- 4. CONTROL DEL SISTEMA ---
+
+def iniciar_programa():
+    cargar_datos()
+    
+    ejecutando = True # Variable de control
+    
+    while ejecutando:
+        print("\n--- SISTEMA DE GESTIIN DE DATOS (RIWI) ---")
+        print("1. Registrar | 2. Consultar | 3. Buscar | 4. Eliminar | 5. Guardar | 6. Salir")
+        
+        opcion = input("Seleccione: ")
+        
+        if opcion not in OPCIONES_MENU: 
+            print("Opción inválida.")
+            continue
+            
+        if opcion == "1":
+            print(registrar())
+        elif opcion == "2":
+            print(consultar_todos())
+        elif opcion == "3":
+            buscar()
+        elif opcion == "4":
+            print(eliminar())
+        elif opcion == "5":
+            guardar_datos()
+            print("¡Datos guardados!")
+        elif opcion == "6":
+            print("Cerrando sistema...")
+            ejecutando = False # Finaliza el ciclo
+
+if __name__ == "__main__":
+    iniciar_programa()
