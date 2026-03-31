@@ -1,0 +1,18 @@
+CODER: JOEL HERNANDEZ
+
+Student Management System - Python Module 1
+​Description
+​This is a console-based application designed for an educational institution to manage student information efficiently. The system allows administrative assistants to perform CRUD operations (Create, Read, Update, Delete) and ensures data persistence using JSON files.
+​Features
+​Register Students: Add new records with unique IDs, names, ages, courses, and status.
+​Consult Records: View the complete list of registered students.
+​Search Engine: Find students by specific criteria (ID or Name).
+​Update Information: Modify existing student data.
+​Delete Records: Remove students from the system database.
+​Data Persistence: Save and load information automatically using json files to keep data between sessions.
+​Technical Implementation
+​This project focuses on clean code and modular design, utilizing core Python data structures:
+​Lists: Used as the primary container for the student database to allow dynamic data manipulation.
+​Dictionaries: Used to store structured student profiles (Key-Value pairs).
+​Tuples: Implemented for fixed reference data, such as menu options and status constants, ensuring data integrity.
+​Modular Programming: Every functionality is encapsulated in specific functions with parameters and return values.
